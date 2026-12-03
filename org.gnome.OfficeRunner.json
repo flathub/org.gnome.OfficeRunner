@@ -1,19 +1,15 @@
 {
     "app-id": "org.gnome.OfficeRunner",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "49",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "office-runner",
     "finish-args": [
-        /* X11 + XShm access */
-        "--share=ipc", "--socket=x11",
-        /* Wayland access */
+        "--share=ipc",
         "--socket=wayland",
-        /* systemd */
+        "--socket=fallback-x11",
         "--system-talk-name=org.freedesktop.login1",
-        /* upower */
         "--system-talk-name=org.freedesktop.UPower",
-        /* Play sounds */
         "--socket=pulseaudio"
     ],
     "modules": [
